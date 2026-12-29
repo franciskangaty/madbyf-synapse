@@ -1,24 +1,177 @@
-# Compiled class file
+
+# ==========================================
+# Environment files and secrets
+# ==========================================
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# ==========================================
+# IDEs and editors
+# ==========================================
+
+# IntelliJ IDEA
+.idea/
+**/.idea/
+
+# VS Code
+.vscode/
+**/.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# NetBeans
+nbproject/private/
+
+# Fleet
+.fleet/
+**/.fleet/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+*.swn
+*.un~
+
+# Emacs
+*~
+\#*\#
+
+# Visual Studio
+.vs/
+**/.vs/
+
+# ==========================================
+# AI coding agents
+# ==========================================
+
+# Claude Code
+.claude/
+**/.claude/
+
+# Cursor
+.cursor/
+**/.cursor/
+
+# GitHub Copilot
+.copilot/
+**/.copilot/
+
+# OpenAI Codex
+.codex/
+**/.codex/
+
+# Windsurf
+.windsurf/
+**/.windsurf/
+
+# Trae
+.trae/
+**/.trae/
+
+# Continue
+.continue/
+**/.continue/
+
+# Gemini CLI
+.gemini/
+**/.gemini/
+
+# Aider
+.aider*
+**/.aider*
+
+# Local agent instructions
+AGENTS.local.md
+**/AGENTS.local.md
+CLAUDE.local.md
+**/CLAUDE.local.md
+GEMINI.local.md
+**/GEMINI.local.md
+
+# Agent memory and context
+.agent-memory/
+**/.agent-memory/
+.agent-cache/
+**/.agent-cache/
+.agent-context/
+**/.agent-context/
+
+# Agent logs and sessions
+.agent-logs/
+**/.agent-logs/
+.agent-sessions/
+**/.agent-sessions/
+.agent-history/
+**/.agent-history/
+*.agent.log
+*.session.json
+
+# MCP local configuration
+.mcp.local.json
+**/.mcp.local.json
+mcp.local.json
+**/mcp.local.json
+
+# Agent temporary files
+.agent-tmp/
+**/.agent-tmp/
+.agent-workspace/
+**/.agent-workspace/
+.agent-output/
+**/.agent-output/
+.agent-tasks/
+**/.agent-tasks/
+
+# ==========================================
+# Java compiled files
+# ==========================================
 *.class
-
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
-*.nar
 *.ear
-*.zip
-*.tar.gz
-*.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+# ==========================================
+# Maven
+# ==========================================
+target/
+**/target/
+
+# ==========================================
+# Gradle
+# ==========================================
+.gradle/
+**/.gradle/
+build/
+**/build/
+
+# ==========================================
+# Spring Boot
+# ==========================================
+spring-boot-devtools.properties
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+*.log
+*.tmp
+*.temp
+
+# ==========================================
+# OS-generated files
+# ==========================================
+.DS_Store
+**/.DS_Store
+Thumbs.db
+desktop.ini
+
