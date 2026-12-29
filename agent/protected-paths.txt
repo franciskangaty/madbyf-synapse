@@ -1,0 +1,8 @@
+pom.xml
+**/pom.xml
+docker-compose.yml
+**/db/migration/**
+**/config/*Security*
+.github/**
+agent/central.md
+AGENTS.md
