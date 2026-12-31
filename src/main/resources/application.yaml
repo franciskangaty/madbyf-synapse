@@ -1,0 +1,14 @@
+# Base: service name, default profile, profile groups, API versioning.
+spring:
+  application:
+    name: ${SERVICE_NAME:synapse}
+  profiles:
+    default: resourceserver,dev
+    group:
+      authserver: jpa,flyway,axon,kafka,actuator,vault,web,security-auth
+      resourceserver: jpa,flyway,axon,kafka,actuator,vault,web,security-resource
+  mvc:
+    apiversion:
+      use: { path-segment: 1 }
+      supported: 1.0
+      detect-supported: false

@@ -1,0 +1,9 @@
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP:${spring.application.name}}
+  # Include these as comments, to enable later (use Jackson 3 serializers):
+  # client-id, producer (acks all, retries 10, idempotence, max in flight 5,
+  # String key and JSON value), consumer (earliest, no auto commit,
+  # trusted packages com.madbyf.*), listener ack-mode record, Kafka health

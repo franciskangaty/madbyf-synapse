@@ -1,0 +1,8 @@
+spring:
+  security.oauth2.authorizationserver.issuer: ${AUTH_ISSUER}
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+    mode: HTML5
+    prefix: classpath:/templates/
+    suffix: .html

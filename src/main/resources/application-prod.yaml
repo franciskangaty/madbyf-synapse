@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  flyway: { enabled: false }       # the flyway container migrates
+  docker:
+    compose:
+      enabled: ${DOCKER_COMPOSE_ENABLED}
+      lifecycle-management: ${DOCKER_COMPOSE_LIFECYCLE_MANAGEMENT:none}
+server:
+  port: ${SERVER_PORT}
+  servlet:
+    session:
+      timeout: ${SERVER_SESSION_TIMEOUT}
+      cookie: { secure: "${SERVER_SESSION_COOKIE_SECURE}" }
+logging:
+  level:
+    root: INFO
+    "[com.madbyf]": INFO
+    "[org.springframework.security]": INFO
+    "[org.axonframework]": INFO

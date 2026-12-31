@@ -1,0 +1,17 @@
+server:
+  shutdown: graceful
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/plain,text/css,application/javascript
+    min-response-size: 1024
+  servlet:
+    session:
+      cookie: { http-only: true, same-site: lax }
+springdoc:
+  api-docs: { enabled: true, path: /v3/api-docs }
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha

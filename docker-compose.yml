@@ -1,0 +1,77 @@
+name: madbyf-synapse
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: synapse
+      POSTGRES_USER: ${DB_USERNAME:-synapse}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-synapse}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  postgres-dev-port:
+    profiles: [dev]
+    image: alpine/socat:1.8.0.0
+    command: TCP-LISTEN:5432,fork,reuseaddr TCP:postgres:5432
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  flyway:
+    profiles: [prod]
+    image: flyway/flyway:11
+    environment:
+      FLYWAY_DB_URL: jdbc:postgresql://postgres:5432/synapse
+      FLYWAY_DB_USER: ${DB_USERNAME:-synapse}
+      FLYWAY_DB_PASSWORD: ${DB_PASSWORD:-synapse}
+      FLYWAY_DB_SCHEMAS: views
+    volumes:
+      - ./src/main/resources/db/migration:/flyway/sql:ro
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        exec /flyway/flyway \
+          -url="$$FLYWAY_DB_URL" \
+          -user="$$FLYWAY_DB_USER" \
+          -password="$$FLYWAY_DB_PASSWORD" \
+          -schemas="$$FLYWAY_DB_SCHEMAS" \
+          -connectRetries=10 \
+          migrate
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  synapse:
+    profiles: [prod]
+    image: synapse:${SYNAPSE_IMAGE_TAG:-latest}
+    environment:
+      SPRING_PROFILES_ACTIVE: resourceserver,prod
+      MADBYF_STAGE: prod
+      MADBYF_ENVIRONMENT: ${MADBYF_ENVIRONMENT:-local}
+      SERVICE_NAME: synapse
+      DB_URL: jdbc:postgresql://postgres:5432/synapse
+      VAULT_URI: http://vault-proxy:8100
+      KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      DOCKER_COMPOSE_ENABLED: "false"
+    ports:
+      - "${SYNAPSE_HTTP_PORT:-8080}:8080"
+    networks: [default, madbyf]
+    depends_on:
+      flyway:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:
+
+networks:
+  madbyf:
+    name: madbyf
+    external: true
