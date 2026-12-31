@@ -1,0 +1,9 @@
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    schemas: views
+    baseline-on-migrate: true
+    validate-migration-naming: true
+    validate-on-migrate: true
+    clean-disabled: true

@@ -1,0 +1,8 @@
+spring:
+  config:
+    import: "vault://secret/${spring.application.name}/${MADBYF_STAGE:dev}/${MADBYF_ENVIRONMENT:local}"
+  cloud:
+    vault:
+      uri: ${VAULT_URI:http://localhost:8100}
+      authentication: NONE
+      kv: { enabled: true, backend: secret }

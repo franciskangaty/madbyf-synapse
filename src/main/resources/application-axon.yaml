@@ -1,0 +1,3 @@
+axon:
+  axonserver: { enabled: false }
+  serializer: { general: jackson, events: jackson, messages: jackson }

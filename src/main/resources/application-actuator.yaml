@@ -1,0 +1,13 @@
+management:
+  endpoints.web.exposure.include: health,info,metrics,prometheus,modulith,flyway
+  endpoint:
+    health: { show-details: when-authorized, probes: { enabled: true } }
+    prometheus: { access: unrestricted }
+  health:
+    livenessstate: { enabled: true }
+    readinessstate: { enabled: true }
+    db: { enabled: true }
+  metrics:
+    tags: { application: "${spring.application.name}" }
+  observations:
+    key-values: { application: "${spring.application.name}" }
