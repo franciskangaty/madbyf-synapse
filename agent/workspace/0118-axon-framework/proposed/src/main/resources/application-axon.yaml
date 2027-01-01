@@ -1,0 +1,14 @@
+axon:
+  axonserver:
+    enabled: false
+  serializer:
+    general: jackson3
+    events: jackson3
+    messages: jackson3
+  eventhandling:
+    tokenstore:
+      claim-timeout: 10s
+    processors:
+      audit-history:
+        mode: tracking
+        initial-segment-count: 1
