@@ -14,3 +14,9 @@ Read in this order, then work only through the `job` skill.
 - Modules interact only through commands and events; no other service's data, only ids.
 - A changed behaviour is a new endpoint version. Tests are never deleted.
 - Run `mvn verify`, `module.sh check`, `check-compose.sh` and `check-tests-kept.sh` (central scripts) before finishing a job.
+
+## Git
+- Never commit or push to `main` or `test`.
+- One branch per job, from `test`: `<feature>/<ref>-<slug>`.
+- Open a pull request into `test`. Only the owner merges, and only `test` goes into `main`.
+- Never force-push a shared branch or change `.github/`.
